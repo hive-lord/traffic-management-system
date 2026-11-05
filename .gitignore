@@ -1,0 +1,4 @@
+*.class
+out/
+lib/*.jar
+src/DatabaseCredentials.java
