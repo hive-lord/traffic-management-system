@@ -12,7 +12,7 @@ Each tab lets the user add, view, update, and delete records. Data is saved in M
 ## 2. Files
 
 - `src/TrafficManagementSystem.java`: creates the window and tabs. Its `RecordsPanel` class builds the forms and table and handles the buttons and SQL operations.
-- `src/Database.java`: provides the `connect()` method. The local, Git-ignored `src/DatabaseCredentials.java` stores the connection details; create it from `src/DatabaseCredentials.example`.
+- `src/Database.java`: provides the `connect()` method. `src/DatabaseCredentials.java` stores the connection details and is included in the repository.
 - `database.sql`: creates the database and the two tables.
 - `README.md`: explains installation, setup, and running the application.
 - `lib/`: place the MySQL Connector/J JAR here. It is downloaded separately.

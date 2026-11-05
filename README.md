@@ -16,7 +16,7 @@ A simple Java Swing desktop application for storing traffic violations and signa
    mysql -u root -p < database.sql
    ```
 
-2. Copy `src/DatabaseCredentials.example` to `src/DatabaseCredentials.java`, then set `USER` and `PASSWORD` in the new file to your MySQL account details. The credentials file is excluded from Git. If MySQL runs on another host or port, update `URL` too. Avoid sharing real passwords when submitting or publishing your project.
+2. Open `src/DatabaseCredentials.java` and check that `USER` and `PASSWORD` match your MySQL account. If MySQL runs on another host or port, update `URL` too. This file contains the current credentials and is included in the repository.
 3. Compile and run from the project folder, replacing `lib/mysql-connector-j.jar` below with the actual name of the extracted JAR.
 
    **Windows Command Prompt:**
