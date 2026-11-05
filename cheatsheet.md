@@ -1,13 +1,42 @@
 # Traffic Management System — Cheat Sheet
 
+## Quick start on Pop!_OS or Ubuntu
+
+Install the JDK and MySQL Server, then start MySQL.
+
+```bash
+sudo apt update
+sudo apt install default-jdk mysql-server
+sudo systemctl start mysql
+```
+
+From the repository folder, import the schema once.
+
+```bash
+sudo mysql < database.sql
+```
+
+Set the app's MySQL username and password in `src/DatabaseCredentials.java`. The account needs SELECT, INSERT, UPDATE, and DELETE access to `traffic_management`. Keep your local password out of Git commits.
+
+Compile and run from the repository folder. The classpath below supports either a driver JAR in `lib/` or the Connector/J package installed on this machine.
+
+```bash
+mkdir -p out
+javac -d out src/*.java &&
+java -cp 'out:lib/*:/usr/share/java/mysql-connector-j-26.10.0.jar' TrafficManagementSystem
+```
+
+If your installed Connector/J only has a versioned filename, use that full JAR path in the command or place the JAR in `lib/`.
+
 ## 1. What does the project do?
 
-This desktop application stores traffic violation records and traffic signal timings. It has two tabs:
+This desktop application stores traffic violation records and traffic signal timings. It has three tabs:
 
 - **Traffic Violations:** vehicle number, driver name, violation, fine amount, and whether the fine is paid.
 - **Traffic Signals:** intersection name and red, yellow, and green durations in seconds.
+- **Repeat Violations:** groups vehicles with two or more violations and shows their unpaid fine count and outstanding amount. It refreshes when opened.
 
-Each tab lets the user add, view, update, and delete records. Data is saved in MySQL, so it remains after the application closes. Signal timings are only stored; the program does not operate actual signals.
+The Violations and Signals tabs support add, view, update, delete, live search, and sorting by column. The overview shows unpaid fines or average signal cycle time across all loaded records. Search changes the visible rows and the result count. Data is saved in MySQL, so it remains after the application closes. Signal timings are only stored; the program does not operate actual signals.
 
 ## 2. Files
 
